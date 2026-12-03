@@ -28,7 +28,9 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    "app/properties/[id]/page.jsx",
+    "utils/authOptions.ts"
   ],
   "exclude": ["node_modules"]
 }
