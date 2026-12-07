@@ -5,8 +5,9 @@ import { toast } from 'react-toastify';
 import { useSession } from 'next-auth/react';
 import { useState, useEffect } from 'react';
 import chechBookmarkStatus from '@/app/actions/checkBookmarkStatus';
+import type { PropertyData } from '@/types/property';
 
-const BookmarkButton = ({ property }) => {
+const BookmarkButton = ({ property }: { property: PropertyData }) => {
   const { data: session } = useSession();
   const userId = session?.user?.id;
 
@@ -18,13 +19,13 @@ const BookmarkButton = ({ property }) => {
       setLoading(false);
       return;
     }
-    chechBookmarkStatus(property._id)
+    chechBookmarkStatus(property._id.toString())
       .then((res) => {
         setIsBookmarked(res.isBookmarked);
         setLoading(false);
       })
       .catch((error) => {
-        toast.error('Error checking bookmark status:', error.message);
+        toast.error(`Error checking bookmark status: ${error.message}`);
         setLoading(false);
       });
   }, [property._id, userId]);
@@ -38,13 +39,14 @@ const BookmarkButton = ({ property }) => {
       toast.error('You need to be logged in to bookmark a listing');
       return;
     }
-    bookmarkProperty(property._id).then((res) => {
-      if (res.error) {
-        return toast.error(res.error);
-      }
-      setIsBookmarked(res.isBookmarked);
-      toast.success(res.message);
-    });
+    bookmarkProperty(property._id.toString())
+      .then((res) => {
+        setIsBookmarked(res.isBookmarked);
+        toast.success(res.message);
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      });
   }
   return isBookmarked ? (
     <button

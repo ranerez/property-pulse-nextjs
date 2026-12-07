@@ -4,7 +4,7 @@ import { getSessionUser } from '@/utils/getSessionUser';
 import connectDB from '@/config/database';
 import { revalidatePath } from 'next/cache';
 
-async function bookmarkProperty(propertyId) {
+async function bookmarkProperty(propertyId: string) {
   await connectDB();
   const sessionUser = await getSessionUser();
 

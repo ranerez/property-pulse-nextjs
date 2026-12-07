@@ -1,6 +1,7 @@
 import { FaPaperPlane } from 'react-icons/fa';
+import type { PropertyData } from '@/types/property';
 
-const PropertyContactForm = ({ property }) => {
+const PropertyContactForm = ({ property }: { property: PropertyData }) => {
   return (
     <div className='bg-white p-6 rounded-lg shadow-md'>
       <h3 className='text-xl font-bold mb-6'>Contact Property Manager</h3>
