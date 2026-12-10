@@ -1,6 +1,6 @@
 import Property from '@/models/Property';
 import connectToDB from '@/config/database';
-import PropertyCard from './PrepertyCard';
+import PropertyCard from './PropertyCard';
 import Link from 'next/link';
 import { connection } from 'next/server';
 
@@ -29,7 +29,10 @@ const HomeProperties = async () => {
           ) : (
             <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
               {recentProperties.map((property) => (
-                <PropertyCard key={property._id.toString()} property={property} />
+                <PropertyCard
+                  key={property._id.toString()}
+                  property={property}
+                />
               ))}
             </div>
           )}

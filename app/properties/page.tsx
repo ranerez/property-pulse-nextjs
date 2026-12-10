@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import PropertyCard from '@/components/PrepertyCard';
+import PropertyCard from '@/components/PropertyCard';
 import Property from '@/models/Property';
 import connectToDB from '@/config/database';
 import { connection } from 'next/server';

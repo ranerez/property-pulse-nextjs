@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { connection } from 'next/server';
-import PropertyCard from '@/components/PrepertyCard';
+import PropertyCard from '@/components/PropertyCard';
 import type { PropertyData } from '@/types/property';
 import connectDB from '@/config/database';
 import User from '@/models/Users';
@@ -32,7 +32,9 @@ const SavedPropertiesPage = () => {
       <div className='container lg:container mx-auto px-4 py-6'>
         <h1 className='text-2xl font-bold mb-4'>Saved Properties</h1>
         <Suspense
-          fallback={<p className='text-gray-500'>Loading saved properties...</p>}
+          fallback={
+            <p className='text-gray-500'>Loading saved properties...</p>
+          }
         >
           <SavedPropertiesList />
         </Suspense>

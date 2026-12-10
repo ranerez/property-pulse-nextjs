@@ -3,6 +3,10 @@ import { io } from 'next/cache';
 import ConnectDB from '@/config/database';
 import Property from '@/models/Property';
 import { convertToSerializableObject } from '@/utils/convertToObject';
+import PropertyCard from '@/components/PropertyCard';
+import PropertySearchForm from '@/components/PropertySearchForm';
+import Link from 'next/link';
+import { FaArrowAltCircleLeft } from 'react-icons/fa';
 
 const escapeRegExp = (value: string) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -48,8 +52,36 @@ const SearchResults = async ({
   }
   const propertiesQueryResult = await Property.find(query).lean();
   const properties = convertToSerializableObject(propertiesQueryResult);
-  console.log('Search Results:', properties);
-  return <div>SEARCH RESULTS</div>;
+  return (
+    <>
+      <section className='bg-blue-700 py-4'>
+        <div className='max-w-7xl m-auto px-4 flex flex-col items-start sm:p-6 lg:p-8'>
+          <PropertySearchForm />
+        </div>
+      </section>
+      <section className='px-4 py-6'>
+        <div className='container-xl lg:container m-auto px-4 py-6'>
+          <Link
+            href='/properties'
+            className='flex items-center text-blue-500 hover:underline mb-4'
+          >
+            <FaArrowAltCircleLeft className='mr-2 mb-1' />
+            Back to All Properties
+          </Link>
+          <h1 className='text-2xl font-bold mb-4'>Search Results</h1>
+          {properties.length > 0 ? (
+            <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6'>
+              {properties.map((property) => (
+                <PropertyCard key={property._id} property={property} />
+              ))}
+            </div>
+          ) : (
+            <p className='text-gray-600'>No properties found.</p>
+          )}
+        </div>
+      </section>
+    </>
+  );
 };
 
 export default SearchResultsPage;
