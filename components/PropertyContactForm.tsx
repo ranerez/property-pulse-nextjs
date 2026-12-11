@@ -1,16 +1,14 @@
 'use client';
 import { useActionState, useEffect } from 'react';
-import { useFormStatus } from 'react-dom';
 import { useSession } from 'next-auth/react';
 import { toast } from 'react-toastify';
-import { FaPaperPlane } from 'react-icons/fa';
 import type { PropertyData } from '@/types/property';
 import addMessage from '@/app/actions/addMessage';
+import SubmitMessageButton from '@/components/SubmitMessageButton';
 
 const PropertyContactForm = ({ property }: { property: PropertyData }) => {
   const { data: session } = useSession();
   const [state, formAction] = useActionState(addMessage, {});
-  const { pending } = useFormStatus();
 
   useEffect(() => {
     if (state?.error) {
@@ -21,7 +19,7 @@ const PropertyContactForm = ({ property }: { property: PropertyData }) => {
   }, [state]);
 
   if (state?.submitted) {
-    return <p className='text-green500 mb-4'>Message sent successfully!</p>;
+    return <p className='text-green-500 mb-4'>Message sent successfully!</p>;
   }
 
   return (
@@ -33,13 +31,13 @@ const PropertyContactForm = ({ property }: { property: PropertyData }) => {
             type='hidden'
             name='recipient'
             id='recipient'
-            value={property.owner}
+            value={String(property.owner)}
           />
           <input
             type='hidden'
             name='property'
             id='property'
-            value={property._id}
+            value={String(property._id)}
           />
           <div className='mb-4'>
             <label
@@ -51,6 +49,7 @@ const PropertyContactForm = ({ property }: { property: PropertyData }) => {
             <input
               className='shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline'
               id='name'
+              name='name'
               type='text'
               placeholder='Enter your name'
               required
@@ -66,6 +65,7 @@ const PropertyContactForm = ({ property }: { property: PropertyData }) => {
             <input
               className='shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline'
               id='email'
+              name='email'
               type='email'
               placeholder='Enter your email'
               required
@@ -81,6 +81,7 @@ const PropertyContactForm = ({ property }: { property: PropertyData }) => {
             <input
               className='shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline'
               id='phone'
+              name='phone'
               type='text'
               placeholder='Enter your phone number'
             />
@@ -95,16 +96,12 @@ const PropertyContactForm = ({ property }: { property: PropertyData }) => {
             <textarea
               className='shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 h-44 focus:outline-none focus:shadow-outline'
               id='message'
+              name='body'
               placeholder='Enter your message'
             ></textarea>
           </div>
           <div>
-            <button
-              className='bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full w-full focus:outline-none focus:shadow-outline flex items-center justify-center'
-              type='submit'
-            >
-              <FaPaperPlane className='mr-2 cursor-pointer' /> Send Message
-            </button>
+            <SubmitMessageButton />
           </div>
         </form>
       </div>

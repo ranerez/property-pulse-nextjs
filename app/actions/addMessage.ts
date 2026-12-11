@@ -3,7 +3,12 @@ import connectToDB from '@/config/database';
 import { getSessionUser } from '@/utils/getSessionUser';
 import Message from '@/models/Message';
 
-async function addMessage(previousState, formData) {
+type MessageState = { error?: string; submitted?: boolean; message?: string };
+
+async function addMessage(
+  previousState: MessageState,
+  formData: FormData,
+): Promise<MessageState> {
   await connectToDB();
   const sessionUser = await getSessionUser();
   if (!sessionUser || !sessionUser.userId) {
@@ -15,17 +20,6 @@ async function addMessage(previousState, formData) {
   if (userId === formData.get('recipient')) {
     return { error: 'You cannot send a message to yourself' };
   }
-
-  console.log('Form Data:', {
-    sender: userId,
-    recipient: formData.get('recipient'),
-    property: formData.get('property'),
-    name: formData.get('name'),
-    email: formData.get('email'),
-    phone: formData.get('phone'),
-    body: formData.get('body'),
-  });
-  return;
 
   const messageData = {
     sender: userId,
