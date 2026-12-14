@@ -1,5 +1,5 @@
 'use server';
-import connectToDB from '@/config/database';
+import connectDB from '@/config/database';
 import { getSessionUser } from '@/utils/getSessionUser';
 import Message from '@/models/Message';
 
@@ -9,7 +9,7 @@ async function addMessage(
   previousState: MessageState,
   formData: FormData,
 ): Promise<MessageState> {
-  await connectToDB();
+  await connectDB();
   const sessionUser = await getSessionUser();
   if (!sessionUser || !sessionUser.userId) {
     return { error: 'User not authenticated' };

@@ -5,6 +5,7 @@ import Message from '@/models/Message';
 import '@/models/Property';
 import { convertToSerializableObject } from '@/utils/convertToObject';
 import { getSessionUser } from '@/utils/getSessionUser';
+import MessageCard from '@/components/MessageCard';
 
 // The page frame is static, so it's part of the prerendered shell and shows
 // instantly on navigation. Only the user-specific messages wait for the request.
@@ -69,11 +70,7 @@ const MessagesList = async () => {
         <p className='text-gray-600'>You have no messages.</p>
       ) : (
         messages.map((message) => (
-          <div key={message._id} className='border-b py-4'>
-            <p className='font-semibold'>{message.sender?.username}</p>
-            <p className='text-gray-600'>{message.property?.name}</p>
-            <p className='text-gray-800'>{message.body}</p>
-          </div>
+          <MessageCard key={message._id} message={message} />
         ))
       )}
     </div>

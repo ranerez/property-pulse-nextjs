@@ -1,5 +1,5 @@
 'use server';
-import connectToDB from '@/config/database';
+import connectDB from '@/config/database';
 import { getSessionUser } from '@/utils/getSessionUser';
 import Property from '@/models/Property';
 import { revalidatePath } from 'next/cache';
@@ -7,7 +7,7 @@ import { redirect } from 'next/navigation';
 import cloudinary from '@/config/cloudinary';
 
 async function addProperty(data: FormData) {
-  await connectToDB();
+  await connectDB();
   const sessionUser = await getSessionUser();
   if (!sessionUser || !sessionUser.userId) {
     throw new Error('User not authenticated');
@@ -18,7 +18,9 @@ async function addProperty(data: FormData) {
   const amenities = data.getAll('amenities') as string[];
   const images = data
     .getAll('images')
-    .filter((image): image is File => image instanceof File && image.name !== '');
+    .filter(
+      (image): image is File => image instanceof File && image.name !== '',
+    );
 
   const propertyData = {
     owner: userId,

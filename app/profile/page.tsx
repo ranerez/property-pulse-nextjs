@@ -6,6 +6,7 @@ import Property from '@/models/Property';
 import { getSessionUser } from '@/utils/getSessionUser';
 import profileDefault from '@/assets/images/profile.png';
 import ProfileProperties from '@/components/ProfileProprties';
+import { convertToSerializableObject } from '@/utils/convertToObject';
 
 // The page frame is static, so it's part of the prerendered shell and shows
 // instantly on navigation. Only the user-specific content waits for the request.
@@ -38,6 +39,9 @@ const ProfileContent = async () => {
 
   await ConnectDB();
   const userProperties = await Property.find({ owner: userId }).lean();
+  const serializedProperties = userProperties.map((property) => ({
+    ...convertToSerializableObject(property),
+  }));
 
   return (
     <div className='flex flex-col md:flex-row'>
@@ -66,7 +70,7 @@ const ProfileContent = async () => {
         {userProperties.length === 0 ? (
           <p className='text-gray-600'>You have no listings.</p>
         ) : (
-          <ProfileProperties userProperties={userProperties} />
+          <ProfileProperties userProperties={serializedProperties} />
         )}
       </div>
     </div>

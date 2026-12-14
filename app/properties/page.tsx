@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import PropertyCard from '@/components/PropertyCard';
 import Property from '@/models/Property';
-import connectToDB from '@/config/database';
+import connectDB from '@/config/database';
 import { connection } from 'next/server';
 import { convertToSerializableObject } from '@/utils/convertToObject';
 import type { PropertyData } from '@/types/property';
@@ -26,7 +26,7 @@ const PropertiesList = async function () {
   await connection();
 
   // Connect to the database
-  await connectToDB();
+  await connectDB();
 
   // Fetch properties from the database
   const properties = await Property.find({}).lean<PropertyData[]>();

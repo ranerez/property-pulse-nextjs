@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import Property from '@/models/Property';
-import connectToDB from '@/config/database';
+import connectDB from '@/config/database';
 import PropertyHeaderImage from '@/components/PropertyHeaderImage';
 import Link from 'next/link';
 import { connection } from 'next/server';
@@ -43,7 +43,7 @@ const PropertyContent = async function ({ params }) {
   const { id } = await params;
   // Property data changes at runtime, so read it per request
   await connection();
-  await connectToDB();
+  await connectDB();
   const property = await Property.findById(id).lean();
   if (!property) {
     return (

@@ -1,5 +1,5 @@
 import Property from '@/models/Property';
-import connectToDB from '@/config/database';
+import connectDB from '@/config/database';
 import PropertyCard from './PropertyCard';
 import Link from 'next/link';
 import { connection } from 'next/server';
@@ -9,7 +9,7 @@ const HomeProperties = async () => {
   await connection();
 
   // Connect to the database
-  await connectToDB();
+  await connectDB();
 
   // Fetch properties from the database
   const recentProperties = await Property.find({})

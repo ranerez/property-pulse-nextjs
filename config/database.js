@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 let connected = false;
 
-const connectToDB = async () => {
+const connectDB = async () => {
   mongoose.set('strictQuery', true);
   if (connected) {
     console.log('Already connected to MongoDB');
@@ -19,4 +19,4 @@ const connectToDB = async () => {
   }
 };
 
-export default connectToDB;
+export default connectDB;
