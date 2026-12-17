@@ -3,18 +3,19 @@ import connectDB from '@/config/database';
 import Message from '@/models/Message';
 import { getSessionUser } from '@/utils/getSessionUser';
 
-async function getUnreadMessageCount(): Promise<number> {
+async function getUnreadMessageCount(): Promise<{ count: number }> {
   const sessionUser = await getSessionUser();
   if (!sessionUser || !sessionUser.userId) {
-    return 0;
+    return { count: 0 };
   }
 
   await connectDB();
 
-  return Message.countDocuments({
+  const count = await Message.countDocuments({
     recipient: sessionUser.userId,
     read: false,
   });
+  return { count };
 }
 
 export default getUnreadMessageCount;

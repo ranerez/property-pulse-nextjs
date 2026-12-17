@@ -3,6 +3,7 @@ import { useState } from 'react';
 import markMessageAsRead from '@/app/actions/markMessageAsRead';
 import { toast } from 'react-toastify';
 import deleteMessage from '@/app/actions/deleteMessage';
+import { useGlobalContext } from '@/context/GlobalContext';
 
 type MessageCardProps = {
   message: {
@@ -16,6 +17,7 @@ type MessageCardProps = {
 };
 
 const MessageCard = ({ message }: MessageCardProps) => {
+  const { setUnreadCount } = useGlobalContext();
   const [isRead, setIsRead] = useState(message.read);
 
   const handleMarkAsRead = async () => {
@@ -24,6 +26,9 @@ const MessageCard = ({ message }: MessageCardProps) => {
       setIsRead(updatedReadStatus);
       toast.success(
         `Message marked as ${updatedReadStatus ? 'read' : 'unread'}`,
+      );
+      setUnreadCount((prevCount: number) =>
+        updatedReadStatus ? prevCount - 1 : prevCount + 1,
       );
     } catch (error) {
       console.error('Error marking message as read:', error);
@@ -35,6 +40,9 @@ const MessageCard = ({ message }: MessageCardProps) => {
     try {
       await deleteMessage(message._id);
       toast.success('Message deleted successfully');
+      setUnreadCount((prevCount: number) =>
+        isRead ? prevCount : prevCount - 1,
+      );
     } catch (error) {
       console.error('Error deleting message:', error);
       toast.error('Failed to delete message');

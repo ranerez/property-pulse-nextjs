@@ -1,5 +1,7 @@
 'use client';
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
+import { useSession } from 'next-auth/react';
+import getUnreadMessageCount from '@/app/actions/getUnreadMessageCount';
 
 const GlobalContext = createContext<{
   unreadCount: number;
@@ -8,6 +10,17 @@ const GlobalContext = createContext<{
 
 export const GlobalProvider = ({ children }: { children: React.ReactNode }) => {
   const [unreadCount, setUnreadCount] = useState(0);
+  const { data: session } = useSession();
+
+  useEffect(() => {
+    if (session && session.user) {
+      getUnreadMessageCount().then((res) => {
+        if (res && typeof res.count === 'number') {
+          setUnreadCount(res.count);
+        }
+      });
+    }
+  }, [session]);
 
   return (
     <GlobalContext.Provider value={{ unreadCount, setUnreadCount }}>

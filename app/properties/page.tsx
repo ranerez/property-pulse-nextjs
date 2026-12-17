@@ -4,32 +4,42 @@ import Property from '@/models/Property';
 import connectDB from '@/config/database';
 import { connection } from 'next/server';
 import { convertToSerializableObject } from '@/utils/convertToObject';
-import type { PropertyData } from '@/types/property';
+
+type SearchParams = PageProps<'/properties'>['searchParams'];
 
 // The page frame is static; only the property list waits for the request.
-const PropertiesPage = function () {
+const PropertiesPage = function ({ searchParams }: PageProps<'/properties'>) {
   return (
     <section className='px-4 py-6'>
       <div className='container-xl lg:container m-auto px-4 py-6'>
         <Suspense
           fallback={<p className='text-gray-500'>Loading properties...</p>}
         >
-          <PropertiesList />
+          <PropertiesList searchParams={searchParams} />
         </Suspense>
       </div>
     </section>
   );
 };
 
-const PropertiesList = async function () {
+const PropertiesList = async function ({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
+  // searchParams is a Promise — unwrap it inside the Suspense boundary
+  const { page = '1', pageSize = '3' } = await searchParams;
+
   // Properties change at runtime, so read them per request
   await connection();
 
   // Connect to the database
   await connectDB();
+  const skip = (Number(page) - 1) * Number(pageSize);
+  const total = await Property.countDocuments({});
 
   // Fetch properties from the database
-  const properties = await Property.find({}).lean<PropertyData[]>();
+  const properties = await Property.find({}).skip(skip).limit(Number(pageSize));
 
   // Convert properties to serializable objects
   const serializableProperties = properties.map(convertToSerializableObject);
