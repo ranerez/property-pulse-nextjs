@@ -1,11 +1,18 @@
 'use client';
-import { createContext, useContext, useState, useEffect } from 'react';
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  type Dispatch,
+  type SetStateAction,
+} from 'react';
 import { useSession } from 'next-auth/react';
 import getUnreadMessageCount from '@/app/actions/getUnreadMessageCount';
 
 const GlobalContext = createContext<{
   unreadCount: number;
-  setUnreadCount: (count: number) => void;
+  setUnreadCount: Dispatch<SetStateAction<number>>;
 } | null>(null);
 
 export const GlobalProvider = ({ children }: { children: React.ReactNode }) => {

@@ -7,8 +7,10 @@ import { useGlobalContext } from '@/context/GlobalContext';
 
 type MessageCardProps = {
   message: {
-    property?: { name?: string };
-    sender?: { username?: string };
+    _id: string;
+    read: boolean;
+    property?: { name?: string } | null;
+    sender?: { username?: string } | null;
     body: string;
     email: string;
     phone?: string;
@@ -27,7 +29,7 @@ const MessageCard = ({ message }: MessageCardProps) => {
       toast.success(
         `Message marked as ${updatedReadStatus ? 'read' : 'unread'}`,
       );
-      setUnreadCount((prevCount: number) =>
+      setUnreadCount((prevCount) =>
         updatedReadStatus ? prevCount - 1 : prevCount + 1,
       );
     } catch (error) {
@@ -40,7 +42,7 @@ const MessageCard = ({ message }: MessageCardProps) => {
     try {
       await deleteMessage(message._id);
       toast.success('Message deleted successfully');
-      setUnreadCount((prevCount: number) =>
+      setUnreadCount((prevCount) =>
         isRead ? prevCount : prevCount - 1,
       );
     } catch (error) {

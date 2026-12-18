@@ -23,14 +23,16 @@ const PropertyCard = ({ property }: { property: PropertyData }) => {
   };
   return (
     <div className='rounded-xl shadow-md relative'>
-      <Link href={`/properties/${property._id}`}>
+      <Link
+        href={`/properties/${property._id}`}
+        className='relative block w-full aspect-[4/3] overflow-hidden rounded-t-xl'
+      >
         <Image
           src={property.images[0]}
-          alt=''
-          className='w-full h-auto rounded-t-xl'
-          width='0'
-          height='0'
-          sizes='100vw'
+          alt={property.name}
+          fill
+          className='object-cover'
+          sizes='(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'
         />
       </Link>
       <div className='p-4'>

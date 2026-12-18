@@ -4,6 +4,7 @@ import Property from '@/models/Property';
 import connectDB from '@/config/database';
 import { connection } from 'next/server';
 import { convertToSerializableObject } from '@/utils/convertToObject';
+import Pagination from '@/components/Pagination';
 
 type SearchParams = PageProps<'/properties'>['searchParams'];
 
@@ -28,7 +29,7 @@ const PropertiesList = async function ({
   searchParams: SearchParams;
 }) {
   // searchParams is a Promise — unwrap it inside the Suspense boundary
-  const { page = '1', pageSize = '3' } = await searchParams;
+  const { page = '1', pageSize = '9' } = await searchParams;
 
   // Properties change at runtime, so read them per request
   await connection();
@@ -44,14 +45,25 @@ const PropertiesList = async function ({
   // Convert properties to serializable objects
   const serializableProperties = properties.map(convertToSerializableObject);
 
+  const showPagination = total > Number(pageSize);
+
   return serializableProperties.length == 0 ? (
     <p>Property not found</p>
   ) : (
-    <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
-      {serializableProperties.map((property) => (
-        <PropertyCard key={property._id.toString()} property={property} />
-      ))}
-    </div>
+    <>
+      <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
+        {serializableProperties.map((property) => (
+          <PropertyCard key={property._id.toString()} property={property} />
+        ))}
+      </div>
+      {showPagination && (
+        <Pagination
+          total={total}
+          page={Number(page)}
+          pageSize={Number(pageSize)}
+        />
+      )}
+    </>
   );
 };
 
