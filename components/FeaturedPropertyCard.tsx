@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import type { PropertyData } from '@/types/property';
 import {
   FaBed,
   FaBath,
@@ -8,7 +9,7 @@ import {
   FaMapMarker,
 } from 'react-icons/fa';
 
-const FeaturedPropertyCard = ({ property }) => {
+const FeaturedPropertyCard = ({ property }: { property: PropertyData }) => {
   const getRateDisplay = () => {
     const { rates } = property;
     if (rates.monthly) {
