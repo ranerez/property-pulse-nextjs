@@ -1,4 +1,5 @@
 import addProperty from '@/app/actions/addProperty';
+import AddPropertyButton from '@/components/AddPropertyButton';
 
 const PropertyAddForm = () => {
   return (
@@ -393,12 +394,7 @@ const PropertyAddForm = () => {
       </div>
 
       <div>
-        <button
-          className='bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full w-full focus:outline-none focus:shadow-outline'
-          type='submit'
-        >
-          Add Property
-        </button>
+        <AddPropertyButton />
       </div>
     </form>
   );
