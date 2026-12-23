@@ -1,4 +1,5 @@
 import updateProperty from '@/app/actions/updateProperty';
+import PropertySubmitButton from '@/components/PropertySubmitButton';
 import type { PropertyData } from '@/types/property';
 
 function PropertyEditForm({ property }: { property: PropertyData }) {
@@ -416,12 +417,10 @@ function PropertyEditForm({ property }: { property: PropertyData }) {
       </div>
 
       <div>
-        <button
-          className='bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full w-full focus:outline-none focus:shadow-outline'
-          type='submit'
-        >
-          Update Property
-        </button>
+        <PropertySubmitButton
+          label='Update Property'
+          pendingLabel='Updating...'
+        />
       </div>
     </form>
   );

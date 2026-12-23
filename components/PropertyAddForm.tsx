@@ -1,5 +1,5 @@
 import addProperty from '@/app/actions/addProperty';
-import AddPropertyButton from '@/components/AddPropertyButton';
+import PropertySubmitButton from '@/components/PropertySubmitButton';
 
 const PropertyAddForm = () => {
   return (
@@ -394,7 +394,7 @@ const PropertyAddForm = () => {
       </div>
 
       <div>
-        <AddPropertyButton />
+        <PropertySubmitButton label='Add Property' pendingLabel='Adding...' />
       </div>
     </form>
   );

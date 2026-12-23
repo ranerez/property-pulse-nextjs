@@ -1,7 +1,13 @@
 'use client';
 import { useFormStatus } from 'react-dom';
 
-const AddPropertyButton = () => {
+const PropertySubmitButton = ({
+  label,
+  pendingLabel,
+}: {
+  label: string;
+  pendingLabel: string;
+}) => {
   const { pending } = useFormStatus();
 
   return (
@@ -10,9 +16,9 @@ const AddPropertyButton = () => {
       type='submit'
       disabled={pending}
     >
-      {pending ? 'Adding...' : 'Add Property'}
+      {pending ? pendingLabel : label}
     </button>
   );
 };
 
-export default AddPropertyButton;
+export default PropertySubmitButton;
