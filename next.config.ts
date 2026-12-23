@@ -1,7 +1,15 @@
 import type { NextConfig } from 'next';
 
+// Vercel provides its production domain (without the protocol) at build time.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : (process.env.NEXT_PUBLIC_DOMAIN ?? 'http://localhost:3000');
+
 const nextConfig: NextConfig = {
   /* config options here */
+  env: {
+    SITE_URL: siteUrl,
+  },
   images: {
     remotePatterns: [
       {

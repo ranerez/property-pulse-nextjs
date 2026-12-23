@@ -11,7 +11,7 @@ import {
 import type { PropertyData } from '@/types/property';
 
 const ShareButtons = ({ property }: { property: PropertyData }) => {
-  const shareUrl = `${process.env.NEXT_PUBLIC_DOMAIN}/properties/${property._id}`;
+  const shareUrl = `${process.env.SITE_URL}/properties/${property._id}`;
 
   return (
     <>
